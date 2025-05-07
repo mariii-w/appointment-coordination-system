@@ -5,7 +5,7 @@ ENV PGDATA=/var/lib/pgsql/data
 
 # Install PostgreSQL and clean up the cache
 RUN zypper refresh && \
-    zypper install -y postgresql-server postgresql && \
+    zypper install -y postgresql-server postgresql postgresql-contrib && \
     zypper clean
 
 # Set up the data directory and fix permissions
@@ -27,5 +27,3 @@ EXPOSE 5432
 USER postgres
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 
-# Use the default PostgreSQL command
-CMD ["postgres"]
