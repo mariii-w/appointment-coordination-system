@@ -11,6 +11,10 @@ RUN zypper refresh && \
 # Set up the data directory and fix permissions
 RUN mkdir -p $PGDATA && chown -R postgres:postgres /var/lib/pgsql
 
+# Ensure /run/postgresql directory exists and has proper permissions
+RUN mkdir -p /run/postgresql && \
+    chown -R postgres:postgres /run/postgresql
+
 # Switch to postgres user to initialize the database
 USER postgres
 RUN /usr/bin/initdb --locale=en_US.UTF-8 -D $PGDATA
@@ -26,4 +30,3 @@ EXPOSE 5432
 # Switch to postgres user again for the entry point
 USER postgres
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
-

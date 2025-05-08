@@ -1,0 +1,38 @@
+﻿version: '3.8'
+
+services:
+  springboot:
+    image: springbootapp:custom
+    container_name: springboot-container
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://my-postgres-container:5432/appointmentdb
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=mysecretpassword
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    volumes:
+      - springboot-logs:/app/logs 
+    depends_on:
+      - my-postgres
+
+  my-postgres:
+    image: my-postgres:custom
+    container_name: my-postgres-container
+    environment:
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: appointmentdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data 
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "appointmentdb"]
+      interval: 10s
+      retries: 5
+      start_period: 30s
+      timeout: 5s 
+
+volumes:
+  pgdata: {}  
+  springboot-logs: {} 
