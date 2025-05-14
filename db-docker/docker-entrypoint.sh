@@ -1,34 +1,42 @@
 #!/bin/bash
+set -e
 
-# Ensure the data directory has the correct ownership
-chown -R postgres:postgres "$PGDATA"
+if [ -f "$PGDATA/postmaster.pid" ]; then
+    echo "Removing existing postmaster.pid file..."
+    rm -f "$PGDATA/postmaster.pid"
+fi
 
-# Initialize the database if it's not already initialized
 if [ ! -s "$PGDATA/PG_VERSION" ]; then
     echo "Initializing PostgreSQL database..."
     initdb -D "$PGDATA"
-    
-    # Create log directory for PostgreSQL
-    mkdir -p "$PGDATA/log"
-    chown -R postgres:postgres "$PGDATA/log"
 
-    # Set password for the postgres user (via ALTER after startup)
-    echo "Database initialized."
-else
-    echo "PostgreSQL database already initialized."
+    echo "Modifying pg_hba.conf to allow connections from all Docker containers..."
+    echo "host    all             all             172.18.0.0/16            trust" >> "$PGDATA/pg_hba.conf"
+
+    echo "Modifying postgresql.conf to listen on all addresses..."
+    echo "listen_addresses = '*'" >> "$PGDATA/postgresql.conf"
 fi
 
-# Ensure log directory always exists (even in reused volumes)
-mkdir -p "$PGDATA/log"
-chown -R postgres:postgres "$PGDATA/log"
+# Start PostgreSQL in the background temporarily to create DB
+echo "Starting PostgreSQL in background..."
+pg_ctl -D "$PGDATA" -l "$PGDATA/logfile" start
 
-# Start PostgreSQL and create the appointmentdb if it doesn't exist
-echo "Starting PostgreSQL with logging to stdout..."
+echo "Waiting for PostgreSQL to be ready..."
+until pg_isready -h localhost -p 5432; do
+  sleep 2
+done
 
-# Connect to PostgreSQL and create the appointmentdb if it doesn't exist
-psql -U postgres -tc "SELECT 1 FROM pg_database WHERE datname = 'appointmentdb'" | grep -q 1 || \
-    psql -U postgres -c "CREATE DATABASE appointmentdb;"
+if ! psql -U postgres -lqt | cut -d \| -f 1 | grep -qw appointmentdb; then
+    echo "Creating 'appointmentdb' database..."
+    createdb -U postgres appointmentdb
+else
+    echo "'appointmentdb' already exists."
+fi
 
-# Start PostgreSQL and send logs to stdout
+pg_ctl -D "$PGDATA" stop
+
+# Start PostgreSQL in the foreground 
+echo "Starting PostgreSQL in foreground..."
 exec postgres -D "$PGDATA" -c logging_collector=off -c log_destination=stderr
+
 

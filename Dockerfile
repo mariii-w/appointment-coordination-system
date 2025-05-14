@@ -1,7 +1,7 @@
 ﻿FROM opensuse/leap:latest
 
 RUN zypper refresh && \
-    zypper install -y java-17-openjdk postgresql && \
+    zypper install -y java-17-openjdk && \
     zypper clean -a  
 
 WORKDIR /app
