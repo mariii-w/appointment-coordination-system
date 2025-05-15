@@ -1,0 +1,153 @@
+﻿:root {
+    --deep-red: #BC4749;
+    --bright-red: #C1121F;
+    --dark-blue: #003049;
+    --soft-blue: #669BBC;
+    --cream-yellow: #FDF0D5;
+    --container-bg: #386641;
+    --button-bg: #780000;
+}
+
+.reply-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--dark-blue);
+    min-height: 100vh;
+    padding: 40px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    box-sizing: border-box;
+}
+
+.reply-container .container {
+    background-color: var(--soft-blue);
+    max-width: 700px;
+    width: 100%;
+    padding: 30px 40px;
+    border-radius: 12px;
+    color: var(--cream-yellow);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.reply-container h1 {
+    color: var(--cream-yellow);
+    text-align: center;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.reply-container label {
+    font-weight: 700;
+    color: var(--cream-yellow);
+    margin-bottom: 8px;
+    display: block;
+    text-align: center;
+}
+
+.reply-container form {
+    background-color: var(--soft-blue);
+    max-width: 700px;
+    width: 100%;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    color: var(--cream-yellow);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.reply-container input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--bright-red);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: var(--cream-yellow);
+    color: var(--deep-red);
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.reply-container input[type="text"]:focus {
+    outline: none;
+    border-color: var(--button-bg);
+}
+
+.reply-container .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.reply-container .checkbox-group label {
+    background-color: var(--cream-yellow);
+    color: var(--deep-red);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.reply-container .checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--bright-red);
+}
+
+.reply-container .checkbox-group label:hover {
+    background-color: var(--button-bg);
+    color: var(--cream-yellow);
+}
+
+.reply-container button {
+    padding: 14px 30px;
+    background-color: var(--button-bg);
+    color: var(--cream-yellow);
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+.reply-container button:hover {
+    background-color: var(--bright-red);
+}
+
+.reply-container p {
+    text-align: center;
+    font-weight: 700;
+    color: var(--cream-yellow);
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .reply-container form {
+        padding: 25px 20px;
+    }
+
+    .reply-container .checkbox-group label {
+        font-size: 0.95rem;
+        padding: 10px 14px;
+    }
+
+    .reply-container button {
+        font-size: 1.1rem;
+    }
+}

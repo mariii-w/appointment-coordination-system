@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Appointment Reply Results</title>
+</head>
+<body>
+    <h1>Thank you for your reply!</h1>
+    <p>You replied to appointment: <strong th:text="${appointment.title}"></strong></p>
+    <p>Description: <span th:text="${appointment.description}"></span></p>
+    <a th:href="@{/appointments/new}">Create new appointment</a>
+</body>
+</html>

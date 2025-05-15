@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Reply to Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/reply.css}" />
+</head>
+<body class="reply-container">
+    <div class="container">
+        <h1>Reply to Appointment</h1>
+
+        <form th:action="@{/appointments/{id}/reply(id=${appointment.id})}" th:object="${reply}" method="post">
+            <div>
+                <label for="responderName">Your Name:</label>
+                <input type="text" id="responderName" th:field="*{responderName}" required />
+            </div>
+
+            <div>
+                <label>Choose your available times:</label>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" th:field="*{selectedOptions}" th:value="${appointment.option1}" />
+                        [[${appointment.option1}]]
+                    </label>
+                    <label th:if="${appointment.option2}">
+                        <input type="checkbox" th:field="*{selectedOptions}" th:value="${appointment.option2}" />
+                        [[${appointment.option2}]]
+                    </label>
+                    <label th:if="${appointment.option3}">
+                        <input type="checkbox" th:field="*{selectedOptions}" th:value="${appointment.option3}" />
+                        [[${appointment.option3}]]
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit">Submit Reply</button>
+        </form>
+    </div>
+</body>
+</html>
+
+

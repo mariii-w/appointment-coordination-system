@@ -8,120 +8,128 @@
     --button-bg: #780000;
 }
 
-body {
+/* Wrap all create page styles inside this container */
+.create-container {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--dark-blue);
-    margin: 0;
-    padding: 0;
     min-height: 100vh;
+    padding: 20px 15px; /* reduced vertical padding */
     display: flex;
     justify-content: center;
-    align-items: center;
-}
-
-.container {
-    max-width: 700px;
-    margin: 40px auto;
-    background-color: var(--soft-blue);
-    padding: 30px 40px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    border-radius: 12px;
-    color: var(--cream-yellow);
-}
-
-h1 {
-    text-align: center;
-    color: var(--cream-yellow);
-    margin-bottom: 30px;
-    font-weight: 700;
-    font-size: 2.5rem;
-}
-
-.appointment-form {
-    display: flex;
+    align-items: center; /* center horizontally */
+    box-sizing: border-box;
     flex-direction: column;
 }
 
-.appointment-form label {
+.create-container h1 {
+    text-align: center;
+    color: var(--cream-yellow);
+    margin-bottom: 20px; /* reduced margin */
+    font-weight: 700;
+    font-size: 2.5rem;
+    width: 100%;
+    max-width: 700px;
+}
+
+.create-container .container {
+    max-width: 700px;
+    width: 100%;
+    background-color: var(--soft-blue);
+    padding: 20px 30px; /* reduced padding */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border-radius: 12px;
+    color: var(--cream-yellow);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* reduced gap */
+}
+
+.create-container .appointment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* reduced gap */
+}
+
+.create-container label {
     display: block;
     text-align: center;
     font-weight: 700;
-    margin-bottom: 10px;
     color: var(--cream-yellow);
+    margin-bottom: 6px; /* reduced margin */
 }
 
-.appointment-form input[type="text"],
-.appointment-form textarea {
+.create-container input[type="text"],
+.create-container textarea {
     width: 100%;
     padding: 12px 15px;
-    margin-bottom: 25px;
     border: 2px solid var(--bright-red);
     border-radius: 8px;
     font-size: 1rem;
-    box-sizing: border-box;
     background-color: var(--cream-yellow);
     color: var(--deep-red);
+    box-sizing: border-box;
     transition: border-color 0.3s ease;
 }
 
-.appointment-form input[type="text"]:focus,
-.appointment-form textarea:focus {
+.create-container input[type="text"]:focus,
+.create-container textarea:focus {
     outline: none;
     border-color: var(--button-bg);
 }
 
-.suggestion-container {
+.create-container .suggestion-container {
     display: flex;
     justify-content: center;
-    gap: 20px;
-    margin-bottom: 30px;
+    gap: 12px; /* reduced gap */
+    margin-bottom: 20px; /* reduced margin */
 }
 
-.suggestion-container input[type="date"],
-.suggestion-container input[type="time"] {
+.create-container .suggestion-container input[type="date"],
+.create-container .suggestion-container input[type="time"] {
     padding: 10px 14px;
     border: 2px solid var(--bright-red);
     border-radius: 8px;
     font-size: 1rem;
-    transition: border-color 0.3s ease;
     width: 160px;
     box-sizing: border-box;
     background-color: var(--cream-yellow);
     color: var(--deep-red);
+    transition: border-color 0.3s ease;
 }
 
-.suggestion-container input[type="date"]:focus,
-.suggestion-container input[type="time"]:focus {
+.create-container .suggestion-container input[type="date"]:focus,
+.create-container .suggestion-container input[type="time"]:focus {
     outline: none;
     border-color: var(--button-bg);
 }
 
-button {
-    padding: 14px 30px;
+.create-container button {
+    padding: 12px 20px; /* reduced padding */
     background-color: var(--button-bg);
     color: var(--cream-yellow);
     font-weight: 700;
     border: none;
     border-radius: 10px;
-    font-size: 1.3rem;
+    font-size: 1.1rem; /* slightly smaller font */
     cursor: pointer;
     transition: background-color 0.3s ease;
     width: 100%;
 }
 
-button:hover {
+.create-container button:hover {
     background-color: var(--bright-red);
 }
 
-/* Responsive tweak */
+/* Responsive tweaks */
 @media (max-width: 600px) {
-    .suggestion-container {
+    .create-container .suggestion-container {
         flex-direction: column;
         align-items: center;
     }
 
-    .suggestion-container input[type="date"],
-    .suggestion-container input[type="time"] {
+    .create-container .suggestion-container input[type="date"],
+    .create-container .suggestion-container input[type="time"] {
         width: 100%;
         max-width: 300px;
     }

@@ -1,21 +1,24 @@
 package de.hofuniversity.mariii.cloud_computing.Model;
 
-import java.util.UUID;
-
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
-
+import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "appointment")
 public class Appointment {
 
     @Id
-    @GeneratedValue
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)  // auto-increment Long
+    @Column(name = "id", updatable = false, nullable = false)
+    private Long id;
+
+    @Version
+    private Long version;
 
     private String title;
     private String description;
@@ -23,7 +26,6 @@ public class Appointment {
     private String option1;
     private String option2;
     private String option3;
-
 
     public Appointment() {}
 
@@ -36,59 +38,22 @@ public class Appointment {
         this.option3 = option3;
     }
 
-    @PrePersist
-    protected void onCreate() {
-        if (this.id == null) {
-            this.id = UUID.randomUUID();  
-        }
-    }
+    // getters and setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public UUID getId() {
-        return id;
-    }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public String getTitle() {
-        return title;
-    }
+    public String getOption1() { return option1; }
+    public void setOption1(String option1) { this.option1 = option1; }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    public String getOption2() { return option2; }
+    public void setOption2(String option2) { this.option2 = option2; }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public String getOption1() {
-        return option1;
-    }
-
-    public void setOption1(String option1) {
-        this.option1 = option1;
-    }
-
-    public String getOption2() {
-        return option2;
-    }
-
-    public void setOption2(String option2) {
-        this.option2 = option2;
-    }
-
-    public String getOption3() {
-        return option3;
-    }
-
-    public void setOption3(String option3) {
-        this.option3 = option3;
-    }
+    public String getOption3() { return option3; }
+    public void setOption3(String option3) { this.option3 = option3; }
 }
-
