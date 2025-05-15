@@ -1,2 +1,5 @@
+/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Controller/HomeController.java
+/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Model/Appointment.java
+/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Repository/AppointmentRepository.java
 /home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/CloudComputingApplication.java
-/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/AppointmentController.java
+/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Controller/AppointmentController.java
