@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Create Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <script>
+      function combineDateTime() {
+        for (let i = 1; i <= 3; i++) {
+          const dateInput = document.getElementById('option' + i + 'Date');
+          const timeInput = document.getElementById('option' + i + 'Time');
+          const hiddenInput = document.getElementById('option' + i);
+
+          if (dateInput && timeInput && hiddenInput) {
+            if (dateInput.value && timeInput.value) {
+              hiddenInput.value = dateInput.value + 'T' + timeInput.value; // ISO-like format
+            } else if (dateInput.value) {
+              hiddenInput.value = dateInput.value;
+            } else {
+              hiddenInput.value = '';
+            }
+          }
+        }
+        return true; // allow form to submit
+      }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Create a New Appointment</h1>
+
+        <form th:action="@{/appointments}" th:object="${appointment}" method="post" class="appointment-form" onsubmit="return combineDateTime()">
+
+            <label for="title">Title:</label>
+            <input type="text" id="title" th:field="*{title}" placeholder="Enter title" required />
+
+            <label for="description">Description:</label>
+            <textarea id="description" th:field="*{description}" placeholder="Enter description" required></textarea>
+
+            <label>Suggestion 1:</label>
+            <div class="suggestion-container">
+                <input type="date" id="option1Date" required />
+                <input type="time" id="option1Time" required />
+            </div>
+            <input type="hidden" id="option1" th:field="*{option1}" />
+
+            <label>Suggestion 2:</label>
+            <div class="suggestion-container">
+                <input type="date" id="option2Date" />
+                <input type="time" id="option2Time" />
+            </div>
+            <input type="hidden" id="option2" th:field="*{option2}" />
+
+            <label>Suggestion 3:</label>
+            <div class="suggestion-container">
+                <input type="date" id="option3Date" />
+                <input type="time" id="option3Time" />
+            </div>
+            <input type="hidden" id="option3" th:field="*{option3}" />
+
+            <button type="submit">Create Appointment</button>
+        </form>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
