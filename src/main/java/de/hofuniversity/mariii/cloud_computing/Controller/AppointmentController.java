@@ -1,51 +1,39 @@
-package de.hofuniversity.mariii.cloud_computing;
-
-import de.hofuniversity.mariii.cloud_computing.Model.Appointment;
-import de.hofuniversity.mariii.cloud_computing.Repository.AppointmentRepository;
-
-import org.springframework.web.bind.annotation.*;
-import org.springframework.http.ResponseEntity;
-import org.springframework.http.HttpStatus;
+package de.hofuniversity.mariii.cloud_computing.Controller;
 
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import de.hofuniversity.mariii.cloud_computing.Model.Appointment;
+import de.hofuniversity.mariii.cloud_computing.Repository.AppointmentRepository;
+
 @RestController
-@RequestMapping("/api/appointments")
+@RequestMapping("/appointments")
 public class AppointmentController {
 
-    private final AppointmentRepository appointmentRepository;
+    @Autowired
+    private AppointmentRepository repository;
 
-    public AppointmentController(AppointmentRepository appointmentRepository) {
-        this.appointmentRepository = appointmentRepository;
-    }
-
-    // Create a new appointment coordination
-    @PostMapping
-    public ResponseEntity<Appointment> createAppointment(@RequestBody Appointment appointment) {
-        // Validate 1-3 options are set 
-        if (appointment.getOption1() == null || 
-           (appointment.getOption2() == null && appointment.getOption3() != null)) {
-            return ResponseEntity.badRequest().build();
-        }
-
-        appointment.setId(UUID.randomUUID());
-        Appointment saved = appointmentRepository.save(appointment);
-        return new ResponseEntity<>(saved, HttpStatus.CREATED);
-    }
-
-    // Get appointment coordination details by ID
-    @GetMapping("/{id}")
-    public ResponseEntity<Appointment> getAppointment(@PathVariable UUID id) {
-        return appointmentRepository.findById(id)
-            .map(ResponseEntity::ok)
-            .orElse(ResponseEntity.notFound().build());
-    }
-
-    // List all appointments
     @GetMapping
-    public List<Appointment> getAllAppointments() {
-        return appointmentRepository.findAll();
+    public List<Appointment> getAll() {
+        return repository.findAll();
+    }
+
+    @PostMapping
+    public Appointment create(@RequestBody Appointment appointment) {
+        return repository.save(appointment);
+    }
+
+    @GetMapping("/{id}")
+    public Appointment getOne(@PathVariable UUID id) {
+        return repository.findById(id).orElse(null);
     }
 }
 
