@@ -1,12 +1,59 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Appointment Reply Results</title>
+    <title>Appointment Results</title>
+    <link rel="stylesheet" th:href="@{/css/results.css}">
+    <meta charset="UTF-8">
 </head>
-<body>
-    <h1>Thank you for your reply!</h1>
-    <p>You replied to appointment: <strong th:text="${appointment.title}"></strong></p>
-    <p>Description: <span th:text="${appointment.description}"></span></p>
-    <a th:href="@{/appointments/new}">Create new appointment</a>
+<body class="results-page">
+    <div class="results-container">
+        <h1>Results for: <span th:text="${appointment.title}"></span></h1>
+        <p class="description" th:text="${appointment.description}"></p>
+
+        <div class="results-box">
+            <div class="result-item">
+                <h3 th:text="${formattedOption1}">Option 1</h3>
+                <div class="bar-outer">
+                    <div class="bar-inner option1" th:style="'width:' + ${percent1} + '%'"></div>
+                </div>
+                <p>
+                    <span th:text="${count1}">0</span> vote(s) – 
+                    <span th:text="${#numbers.formatDecimal(percent1, 2, 4, 'NONE')} + '%'">0%</span>
+                  </p>
+                  
+                
+            </div>
+
+            <div class="result-item">
+                <h3 th:text="${formattedOption2}">Option 2</h3>
+                <div class="bar-outer">
+                    <div class="bar-inner option2" th:style="'width:' + ${percent2} + '%'"></div>
+                </div>
+                <p>
+                    <span th:text="${count2}">0</span> vote(s) – 
+                    <span th:text="${#numbers.formatDecimal(percent2, 2, 4, 'NONE')} + '%'">0%</span>
+
+                </p>
+                
+            </div>
+
+            <div class="result-item">
+                <h3 th:text="${formattedOption3}">Option 3</h3>
+                <div class="bar-outer">
+                    <div class="bar-inner option3" th:style="'width:' + ${percent3} + '%'"></div>
+                </div>
+                <p>
+                    <span th:text="${count3}">0</span> vote(s) – 
+                    <span th:text="${#numbers.formatDecimal(percent3, 2, 4, 'NONE')} + '%'">0%</span>
+
+                </p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a class="btn" th:href="@{/appointments/new}">Create New Appointment</a>
+            <a class="btn secondary" th:href="@{'/appointments/' + ${appointment.id} + '/reply'}">Reply Again</a>
+        </div>
+    </div>
 </body>
 </html>
