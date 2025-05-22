@@ -8,15 +8,14 @@
     --button-bg: #780000;
 }
 
-/* Wrap all create page styles inside this container */
 .create-container {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--dark-blue);
     min-height: 100vh;
-    padding: 20px 15px; /* reduced vertical padding */
+    padding: 20px 15px; 
     display: flex;
     justify-content: center;
-    align-items: center; /* center horizontally */
+    align-items: center; 
     box-sizing: border-box;
     flex-direction: column;
 }
@@ -24,7 +23,7 @@
 .create-container h1 {
     text-align: center;
     color: var(--cream-yellow);
-    margin-bottom: 20px; /* reduced margin */
+    margin-bottom: 20px; 
     font-weight: 700;
     font-size: 2.5rem;
     width: 100%;
@@ -35,20 +34,20 @@
     max-width: 700px;
     width: 100%;
     background-color: var(--soft-blue);
-    padding: 20px 30px; /* reduced padding */
+    padding: 20px 30px; 
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     border-radius: 12px;
     color: var(--cream-yellow);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 12px; /* reduced gap */
+    gap: 12px; 
 }
 
 .create-container .appointment-form {
     display: flex;
     flex-direction: column;
-    gap: 12px; /* reduced gap */
+    gap: 12px; 
 }
 
 .create-container label {
@@ -56,7 +55,7 @@
     text-align: center;
     font-weight: 700;
     color: var(--cream-yellow);
-    margin-bottom: 6px; /* reduced margin */
+    margin-bottom: 6px; 
 }
 
 .create-container input[type="text"],
@@ -81,8 +80,8 @@
 .create-container .suggestion-container {
     display: flex;
     justify-content: center;
-    gap: 12px; /* reduced gap */
-    margin-bottom: 20px; /* reduced margin */
+    gap: 12px; 
+    margin-bottom: 20px; 
 }
 
 .create-container .suggestion-container input[type="date"],
@@ -105,13 +104,13 @@
 }
 
 .create-container button {
-    padding: 12px 20px; /* reduced padding */
+    padding: 12px 20px; 
     background-color: var(--button-bg);
     color: var(--cream-yellow);
     font-weight: 700;
     border: none;
     border-radius: 10px;
-    font-size: 1.1rem; /* slightly smaller font */
+    font-size: 1.1rem;
     cursor: pointer;
     transition: background-color 0.3s ease;
     width: 100%;
@@ -121,7 +120,6 @@
     background-color: var(--bright-red);
 }
 
-/* Responsive tweaks */
 @media (max-width: 600px) {
     .create-container .suggestion-container {
         flex-direction: column;

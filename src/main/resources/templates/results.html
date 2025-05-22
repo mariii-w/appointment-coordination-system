@@ -8,44 +8,41 @@
 <body class="results-page">
     <div class="results-container">
         <h1>Results for: <span th:text="${appointment.title}"></span></h1>
-        <p class="description" th:text="${appointment.description}"></p>
-
+        <p>
+            <span class="description-label">Description: </span>
+            <span class="description" th:text="${appointment.description}"></span>
+        </p>
         <div class="results-box">
-            <div class="result-item">
+            <div class="result-item" th:classappend="${percent1 == maxPercent} ? ' winner'">
                 <h3 th:text="${formattedOption1}">Option 1</h3>
                 <div class="bar-outer">
                     <div class="bar-inner option1" th:style="'width:' + ${percent1} + '%'"></div>
                 </div>
                 <p>
                     <span th:text="${count1}">0</span> vote(s) – 
-                    <span th:text="${#numbers.formatDecimal(percent1, 2, 4, 'NONE')} + '%'">0%</span>
-                  </p>
-                  
-                
+                    <span th:text="${#numbers.formatDecimal(percent1, 2, 2)} + '%'">0%</span>
+                </p>
             </div>
 
-            <div class="result-item">
+            <div class="result-item" th:classappend="${percent2 == maxPercent} ? ' winner'">
                 <h3 th:text="${formattedOption2}">Option 2</h3>
                 <div class="bar-outer">
                     <div class="bar-inner option2" th:style="'width:' + ${percent2} + '%'"></div>
                 </div>
                 <p>
                     <span th:text="${count2}">0</span> vote(s) – 
-                    <span th:text="${#numbers.formatDecimal(percent2, 2, 4, 'NONE')} + '%'">0%</span>
-
+                    <span th:text="${#numbers.formatDecimal(percent2, 2, 2)} + '%'">0%</span>
                 </p>
-                
             </div>
 
-            <div class="result-item">
+            <div class="result-item" th:classappend="${percent3 == maxPercent} ? ' winner'">
                 <h3 th:text="${formattedOption3}">Option 3</h3>
                 <div class="bar-outer">
                     <div class="bar-inner option3" th:style="'width:' + ${percent3} + '%'"></div>
                 </div>
                 <p>
                     <span th:text="${count3}">0</span> vote(s) – 
-                    <span th:text="${#numbers.formatDecimal(percent3, 2, 4, 'NONE')} + '%'">0%</span>
-
+                    <span th:text="${#numbers.formatDecimal(percent3, 2, 2)} + '%'">0%</span>
                 </p>
             </div>
         </div>

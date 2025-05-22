@@ -78,17 +78,15 @@ public class ReplyController {
     }
     
 
-    @GetMapping("/{id}/results")
+@GetMapping("/{id}/results")
 public String showResults(@PathVariable Long id, Model model) {
     Appointment appointment = appointmentRepository.findById(id).orElse(null);
     if (appointment == null) {
         return "error";
     }
 
-    // Define your desired date-time format
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-    // Parse and format option1
     String formattedOption1 = formatDateTimeString(appointment.getOption1(), formatter);
     String formattedOption2 = formatDateTimeString(appointment.getOption2(), formatter);
     String formattedOption3 = formatDateTimeString(appointment.getOption3(), formatter);
