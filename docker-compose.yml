@@ -1,23 +1,44 @@
-﻿version: '3.8'
-
-services:
-  springboot:
+﻿services:
+  springboot-1:
     build:
       context: .
       dockerfile: Dockerfile
     image: springboot
-    container_name: springboot-container
+    container_name: springboot-container-1
     ports:
-      - "8080:8080"
+      - "8081:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://my-postgres-container:5432/appointmentdb
       - SPRING_DATASOURCE_USERNAME=postgres
       - SPRING_DATASOURCE_PASSWORD=mysecretpassword
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SERVER_PORT=8080
     volumes:
-      - springboot-logs:/app/logs 
+      - springboot-logs-1:/app/logs
     networks:
-      - cloud_computing_network
+      - backend_network
+    depends_on:
+      my-postgres:
+        condition: service_healthy
+
+  springboot-2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: springboot
+    container_name: springboot-container-2
+    ports:
+      - "8082:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://my-postgres-container:5432/appointmentdb
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=mysecretpassword
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SERVER_PORT=8080
+    volumes:
+      - springboot-logs-2:/app/logs
+    networks:
+      - backend_network
     depends_on:
       my-postgres:
         condition: service_healthy
@@ -40,14 +61,17 @@ services:
       interval: 10s
       retries: 5
       start_period: 30s
-      timeout: 5s 
+      timeout: 5s
     networks:
-      - cloud_computing_network
+      - backend_network
 
 networks:
-  cloud_computing_network:
+  backend_network:
+    driver: bridge
+  frontend_network:
     driver: bridge
 
 volumes:
-  pgdata: {}  
-  springboot-logs: {} 
+  pgdata: {}
+  springboot-logs-1: {}
+  springboot-logs-2: {}

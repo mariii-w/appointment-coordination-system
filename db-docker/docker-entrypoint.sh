@@ -10,11 +10,14 @@ if [ ! -s "$PGDATA/PG_VERSION" ]; then
     echo "Initializing PostgreSQL database..."
     initdb -D "$PGDATA"
 
-    echo "Modifying pg_hba.conf to allow connections from all Docker containers..."
-    echo "host    all             all             172.18.0.0/16            trust" >> "$PGDATA/pg_hba.conf"
+    echo "Modifying pg_hba.conf to allow connections from Docker networks in 172.16.0.0/12..."
+    echo "host    all             all             172.16.0.0/12            trust" >> "$PGDATA/pg_hba.conf"
 
     echo "Modifying postgresql.conf to listen on all addresses..."
     echo "listen_addresses = '*'" >> "$PGDATA/postgresql.conf"
+else
+    echo "Database already initialized, reloading PostgreSQL config..."
+    pg_ctl reload -D "$PGDATA" || echo "Could not reload PostgreSQL config, continuing..."
 fi
 
 # Start PostgreSQL in the background temporarily to create DB
@@ -35,8 +38,9 @@ fi
 
 pg_ctl -D "$PGDATA" stop
 
-# Start PostgreSQL in the foreground 
+# Start PostgreSQL in the foreground
 echo "Starting PostgreSQL in foreground..."
-exec postgres -D "$PGDATA" -c logging_collector=off -c log_destination=stderr
+exec postgres -D "$PGDATA" -c logging_collector=off -c log_destination=stderr -c listen_addresses='*'
+
 
 
