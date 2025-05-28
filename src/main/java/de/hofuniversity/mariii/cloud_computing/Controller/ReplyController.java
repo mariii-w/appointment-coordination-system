@@ -38,7 +38,7 @@ public class ReplyController {
     }
     
 
-    // Show the reply form
+  // Show the reply form
     @GetMapping("/{id}/reply")
     public String showReplyForm(@PathVariable Long id, Model model) {
         Optional<Appointment> appointment = appointmentRepository.findById(id);

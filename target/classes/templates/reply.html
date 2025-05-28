@@ -9,6 +9,8 @@
     <div class="container">
         <h1>Reply to Appointment</h1>
 
+        <h2 class="appointment-title" th:text="${appointment.title}">Appointment Title</h2>
+
         <form th:action="@{/appointments/{id}/reply(id=${appointment.id})}" th:object="${reply}" method="post">
             <div>
                 <label for="responderName">Your Name:</label>
@@ -20,15 +22,15 @@
                 <div class="checkbox-group">
                     <label>
                         <input type="checkbox" th:field="*{selectedOptions}" th:value="${appointment.option1}" />
-                        [[${appointment.option1}]]
+                        <span th:text="${#strings.replace(appointment.option1, 'T', ' ')}"></span>
                     </label>
                     <label th:if="${appointment.option2}">
                         <input type="checkbox" th:field="*{selectedOptions}" th:value="${appointment.option2}" />
-                        [[${appointment.option2}]]
+                        <span th:text="${#strings.replace(appointment.option2, 'T', ' ')}"></span>
                     </label>
                     <label th:if="${appointment.option3}">
                         <input type="checkbox" th:field="*{selectedOptions}" th:value="${appointment.option3}" />
-                        [[${appointment.option3}]]
+                        <span th:text="${#strings.replace(appointment.option3, 'T', ' ')}"></span>
                     </label>
                 </div>
             </div>
@@ -38,5 +40,6 @@
     </div>
 </body>
 </html>
+
 
 
