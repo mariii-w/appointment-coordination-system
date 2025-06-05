@@ -4,7 +4,7 @@
     --dark-blue: #003049;
     --soft-blue: #669BBC;
     --cream-yellow: #FDF0D5;
-    --container-bg: #386641;
+    --container-bg: #4A4E69;
     --button-bg: #780000;
 }
 
@@ -12,59 +12,58 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--dark-blue);
     min-height: 100vh;
-    padding: 20px 15px; 
+    padding: 20px 15px;
     display: flex;
     justify-content: center;
-    align-items: center; 
-    box-sizing: border-box;
+    align-items: center;
     flex-direction: column;
+    box-sizing: border-box;
 }
 
 .create-container h1 {
-    text-align: center;
     color: var(--cream-yellow);
-    margin-bottom: 20px; 
     font-weight: 700;
     font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 20px;
     width: 100%;
     max-width: 700px;
 }
 
 .create-container .container {
-    max-width: 700px;
     width: 100%;
-    background-color: var(--soft-blue);
-    padding: 20px 30px; 
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    max-width: 700px;
+    background-color: var(--soft-blue); 
+    padding: 20px 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     border-radius: 12px;
     color: var(--cream-yellow);
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 12px; 
+    gap: 12px;
+    box-sizing: border-box;
 }
 
 .create-container .appointment-form {
     display: flex;
     flex-direction: column;
-    gap: 12px; 
+    gap: 12px;
 }
 
 .create-container label {
-    display: block;
     text-align: center;
     font-weight: 700;
     color: var(--cream-yellow);
-    margin-bottom: 6px; 
+    margin-bottom: 6px;
 }
 
 .create-container input[type="text"],
 .create-container textarea {
     width: 100%;
     padding: 12px 15px;
+    font-size: 1rem;
     border: 2px solid var(--bright-red);
     border-radius: 8px;
-    font-size: 1rem;
     background-color: var(--cream-yellow);
     color: var(--deep-red);
     box-sizing: border-box;
@@ -80,18 +79,18 @@
 .create-container .suggestion-container {
     display: flex;
     justify-content: center;
-    gap: 12px; 
-    margin-bottom: 20px; 
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
 .create-container .suggestion-container input[type="date"],
 .create-container .suggestion-container input[type="time"] {
     padding: 10px 14px;
-    border: 2px solid var(--bright-red);
-    border-radius: 8px;
     font-size: 1rem;
     width: 160px;
-    box-sizing: border-box;
+    border: 2px solid var(--bright-red);
+    border-radius: 8px;
     background-color: var(--cream-yellow);
     color: var(--deep-red);
     transition: border-color 0.3s ease;
@@ -104,19 +103,71 @@
 }
 
 .create-container button {
-    padding: 12px 20px; 
-    background-color: var(--button-bg);
-    color: var(--cream-yellow);
+    padding: 12px 20px;
+    width: 100%;
+    font-size: 1.1rem;
     font-weight: 700;
     border: none;
     border-radius: 10px;
-    font-size: 1.1rem;
     cursor: pointer;
+    background-color: var(--button-bg);
+    color: var(--cream-yellow);
     transition: background-color 0.3s ease;
-    width: 100%;
 }
 
 .create-container button:hover {
+    background-color: var(--bright-red);
+}
+
+.clipboard-box {
+    margin-top: 25px;
+    padding: 15px 20px;
+    background-color: var(--container-bg);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.clipboard-box label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    text-align: center;
+    color: var(--cream-yellow);
+}
+
+.clipboard-content {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.clipboard-content input[type="text"] {
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 1rem;
+    border: 1px solid var(--soft-blue);
+    background-color: #fff;
+    color: var(--dark-blue);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.clipboard-content button {
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    border: none;
+    background-color: var(--button-bg);
+    color: var(--cream-yellow);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.clipboard-content button:hover {
     background-color: var(--bright-red);
 }
 
@@ -130,5 +181,17 @@
     .create-container .suggestion-container input[type="time"] {
         width: 100%;
         max-width: 300px;
+    }
+
+    .clipboard-content {
+        flex-direction: column;
+    }
+
+    .clipboard-content input[type="text"] {
+        max-width: 100%;
+    }
+
+    .clipboard-content button {
+        width: 100%;
     }
 }

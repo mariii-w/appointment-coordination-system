@@ -4,25 +4,34 @@
     <meta charset="UTF-8" />
     <title>Create Appointment</title>
     <link rel="stylesheet" th:href="@{/css/style.css}" />
-    <script>
-      function combineDateTime() {
-        for (let i = 1; i <= 3; i++) {
-          const dateInput = document.getElementById('option' + i + 'Date');
-          const timeInput = document.getElementById('option' + i + 'Time');
-          const hiddenInput = document.getElementById('option' + i);
 
-          if (dateInput && timeInput && hiddenInput) {
-            if (dateInput.value && timeInput.value) {
-              hiddenInput.value = dateInput.value + 'T' + timeInput.value; // ISO-like format
-            } else if (dateInput.value) {
-              hiddenInput.value = dateInput.value;
-            } else {
-              hiddenInput.value = '';
+    <script>
+        function combineDateTime() {
+            for (let i = 1; i <= 3; i++) {
+                const dateInput = document.getElementById('option' + i + 'Date');
+                const timeInput = document.getElementById('option' + i + 'Time');
+                const hiddenInput = document.getElementById('option' + i);
+
+                if (dateInput && timeInput && hiddenInput) {
+                    if (dateInput.value && timeInput.value) {
+                        hiddenInput.value = dateInput.value + 'T' + timeInput.value;
+                    } else if (dateInput.value) {
+                        hiddenInput.value = dateInput.value;
+                    } else {
+                        hiddenInput.value = '';
+                    }
+                }
             }
-          }
+            return true;
         }
-        return true; 
-      }
+
+        function copyToClipboard() {
+            const copyText = document.getElementById("clipboardInput");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+            alert("Copied: " + copyText.value);
+        }
     </script>
 </head>
 <body class="create-container">
@@ -30,7 +39,6 @@
         <h1>Create a New Appointment</h1>
 
         <form th:action="@{/appointments}" th:object="${appointment}" method="post" class="appointment-form" onsubmit="return combineDateTime()">
-
             <label for="title">Title:</label>
             <input type="text" id="title" th:field="*{title}" placeholder="Enter title" required />
 
@@ -60,12 +68,14 @@
 
             <button type="submit">Create Appointment</button>
         </form>
+
+        <div th:if="${replyLink}" class="clipboard-box">
+            <label>Share this reply link:</label>
+            <div class="clipboard-content">
+                <input type="text" th:value="'http://localhost' + ${replyLink}" readonly id="clipboardInput" />
+                <button type="button" onclick="copyToClipboard()">Copy</button>
+            </div>
+        </div>
     </div>
 </body>
 </html>
-
-
-
-
-
-
