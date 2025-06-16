@@ -23,7 +23,7 @@ spec:
         - containerPort: 8080
         env:
         - name: SPRING_DATASOURCE_URL
-          value: "jdbc:postgresql://postgres:5432/appointmentdb"   # <-- changed from my-postgres to postgres
+          value: "jdbc:postgresql://postgres:5432/appointmentdb"   
         - name: SPRING_DATASOURCE_USERNAME
           value: "postgres"
         - name: SPRING_DATASOURCE_PASSWORD
