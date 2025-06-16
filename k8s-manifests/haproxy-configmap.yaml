@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: haproxy-config
+data:
+  haproxy.cfg: |
+    global
+        log stdout format raw local0
+    defaults
+        log global
+        mode http
+        timeout connect 5000ms
+        timeout client 50000ms
+        timeout server 50000ms
+    frontend http_front
+        bind *:80
+        default_backend springboot_back
+    backend springboot_back
+        balance roundrobin
+        server springboot springboot:8080 check

@@ -1,9 +1,9 @@
-/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Controller/ReplyRestController.java
-/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Model/Appointment.java
-/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Repository/AppointmentRepository.java
-/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Repository/ReplyRepository.java
-/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Controller/ReplyController.java
-/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/CloudComputingApplication.java
-/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Controller/AppointmentController.java
-/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Model/Reply.java
-/home/marija/cloud_computing/cloud_computing_2025/src/main/java/de/hofuniversity/mariii/cloud_computing/Controller/AppointmentRestController.java
+C:\Users\Apeseggs\Desktop\University Hof\University-5th semester\Cloud Computing\cloud_computing_2025\src\main\java\de\hofuniversity\mariii\cloud_computing\Repository\ReplyRepository.java
+C:\Users\Apeseggs\Desktop\University Hof\University-5th semester\Cloud Computing\cloud_computing_2025\src\main\java\de\hofuniversity\mariii\cloud_computing\CloudComputingApplication.java
+C:\Users\Apeseggs\Desktop\University Hof\University-5th semester\Cloud Computing\cloud_computing_2025\src\main\java\de\hofuniversity\mariii\cloud_computing\Model\Reply.java
+C:\Users\Apeseggs\Desktop\University Hof\University-5th semester\Cloud Computing\cloud_computing_2025\src\main\java\de\hofuniversity\mariii\cloud_computing\Controller\AppointmentController.java
+C:\Users\Apeseggs\Desktop\University Hof\University-5th semester\Cloud Computing\cloud_computing_2025\src\main\java\de\hofuniversity\mariii\cloud_computing\Repository\AppointmentRepository.java
+C:\Users\Apeseggs\Desktop\University Hof\University-5th semester\Cloud Computing\cloud_computing_2025\src\main\java\de\hofuniversity\mariii\cloud_computing\Controller\ReplyRestController.java
+C:\Users\Apeseggs\Desktop\University Hof\University-5th semester\Cloud Computing\cloud_computing_2025\src\main\java\de\hofuniversity\mariii\cloud_computing\Model\Appointment.java
+C:\Users\Apeseggs\Desktop\University Hof\University-5th semester\Cloud Computing\cloud_computing_2025\src\main\java\de\hofuniversity\mariii\cloud_computing\Controller\AppointmentRestController.java
+C:\Users\Apeseggs\Desktop\University Hof\University-5th semester\Cloud Computing\cloud_computing_2025\src\main\java\de\hofuniversity\mariii\cloud_computing\Controller\ReplyController.java

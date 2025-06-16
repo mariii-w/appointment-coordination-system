@@ -1,6 +1,11 @@
 #!/bin/bash
 set -e
 
+# Fix ownership and permissions to avoid permission denied errors on mounted volumes
+echo "Fixing ownership and permissions of PGDATA directory..."
+chown -R 26:26 "$PGDATA"
+chmod 700 "$PGDATA"
+
 if [ -f "$PGDATA/postmaster.pid" ]; then
     echo "Removing existing postmaster.pid file..."
     rm -f "$PGDATA/postmaster.pid"
@@ -41,6 +46,4 @@ pg_ctl -D "$PGDATA" stop
 # Start PostgreSQL in the foreground
 echo "Starting PostgreSQL in foreground..."
 exec postgres -D "$PGDATA" -c logging_collector=off -c log_destination=stderr -c listen_addresses='*'
-
-
 
