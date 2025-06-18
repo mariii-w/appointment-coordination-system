@@ -72,7 +72,7 @@
         <div th:if="${replyLink}" class="clipboard-box">
             <label>Share this reply link:</label>
             <div class="clipboard-content">
-                <input type="text" th:value="'http://localhost' + ${replyLink}" readonly id="clipboardInput" />
+                <input type="text" th:value="${baseUrl} + ${replyLink}" readonly id="clipboardInput" />
                 <button type="button" onclick="copyToClipboard()">Copy</button>
             </div>
         </div>
