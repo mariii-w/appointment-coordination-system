@@ -2,6 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: haproxy-config
+  namespace: appointment-app
 data:
   haproxy.cfg: |
     global
