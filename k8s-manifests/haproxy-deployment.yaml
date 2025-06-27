@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: haproxy
-          image: cloud_computing_2025-haproxy:latest
+          image: myhaproxy:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

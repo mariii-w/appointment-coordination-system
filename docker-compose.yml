@@ -1,7 +1,7 @@
 ﻿services:
   springboot-1:
     build:
-      context: .
+      context: ./docker-images/springboot
       dockerfile: Dockerfile
     image: springboot
     container_name: springboot-container-1
@@ -21,7 +21,7 @@
 
   springboot-2:
     build:
-      context: .
+      context: ./docker-images/springboot
       dockerfile: Dockerfile
     image: springboot
     container_name: springboot-container-2
@@ -41,7 +41,7 @@
 
   my-postgres:
     build:
-      context: ./db-docker
+      context: ./docker-images/db-postgres
       dockerfile: Dockerfile
     image: my-postgres
     container_name: my-postgres-container
@@ -49,7 +49,7 @@
       POSTGRES_PASSWORD: mysecretpassword
       POSTGRES_DB: appointmentdb
     ports:
-      - "5432:5432"       
+      - "5432:5432"
     volumes:
       - pgdata:/var/lib/pgsql/data
     healthcheck:
@@ -63,14 +63,14 @@
 
   haproxy:
     build:
-      context: ./haproxy
+      context: ./docker-images/haproxy
       dockerfile: Dockerfile
     container_name: haproxy-container
     ports:
-      - "80:80"               
+      - "80:80"
     networks:
-      - backend_network        
-      - frontend_network       
+      - backend_network
+      - frontend_network
     depends_on:
       - springboot-1
       - springboot-2
