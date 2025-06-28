@@ -57,7 +57,7 @@ balance roundrobin
 
 `docker-compose up --build -d`
 
-### 4. Once all services are up, access the app in your browser:\
+### 4. Once all services are up, access the app in your browser:
 
     <http://localhost/appointments/new>
 
@@ -67,7 +67,7 @@ balance roundrobin
 
 ### 1\. Start Minikube
 
-`minikube start --driver=docker`
+`minikube start`
 
 Optionally with more resources:
 
@@ -83,7 +83,6 @@ minikube docker-env --shell powershell
 ### 3\. Build Images Inside Minikube
 
 ```
-
 docker build -t my-postgres ./docker-images/db-postgres
 docker build -t myhaproxy ./docker-images/haproxy
 docker build -t springboot ./docker-images/springboot
@@ -95,7 +94,6 @@ docker build -t springboot ./docker-images/springboot
 #### a. Apply the namespace
 
 ```
-
 kubectl apply -f k8s-manifests/namespace.yaml
 
 ```
@@ -103,7 +101,6 @@ kubectl apply -f k8s-manifests/namespace.yaml
 #### b. Apply all other manifests
 
 ```
-
 kubectl apply -f k8s-manifests/
 
 ```
@@ -111,7 +108,6 @@ kubectl apply -f k8s-manifests/
 ### 5\. Check pods and services
 
 ```
-
 kubectl get pods -n appointment-app
 kubectl get svc -n appointment-app
 
@@ -129,6 +125,7 @@ minikube tunnel
 ```
 
 2.  Find your service's external IP:
+    Open a **new terminal window** (do not close the one running `minikube tunnel`) and run:
 
 ```
 kubectl get svc -n appointment-app
@@ -185,13 +182,11 @@ The app offers a simple appointment coordination with three main pages:
     Create a new appointment with up to three fixed time suggestions.
 
 2.  **Reply to Appointment:**\
-    [http://localhost/appointments/{id}/reply]\
+    http://localhost/appointments/{id}/reply
     Submit your availability for an appointment.
 
 3.  **View Results:**\
-    [http://localhost/appointments/{id}/results]\
+    http://localhost/appointments/{id}/results
     See aggregated responses to find the best appointment time.
 
 This minimal setup covers creating, replying, and viewing appointment coordination easily.
-
-
