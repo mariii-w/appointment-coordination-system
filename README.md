@@ -37,9 +37,6 @@ HAProxy configuration needs to be adjusted based on your deployment environment 
 
 - **For Kubernetes:** Edit the `haproxy.cfg` file located at `docker-images/haproxy/haproxy.cfg`. Uncomment the line corresponding to the Kubernetes backend server and comment out the Docker Compose backend server lines.
 
-backend springboot_back
-balance roundrobin
-
     ### Uncomment this line when using Kubernetes
     server springboot springboot.appointment-app.svc.cluster.local:8080 check
 
@@ -85,7 +82,7 @@ minikube docker-env --shell powershell
 ```
 docker build -t my-postgres ./docker-images/db-postgres
 docker build -t myhaproxy ./docker-images/haproxy
-docker build -t springboot ./docker-images/springboot
+docker build -f docker-images/springboot/Dockerfile -t springboot .
 
 ```
 
