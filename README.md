@@ -4,8 +4,6 @@
 **Semester:** SS2025  
 **Author:** Marija Voloder
 
----
-
 ## Project Overview
 
 - Containerized appointment coordination application
@@ -14,15 +12,11 @@
 - Uses HAProxy (Load Balancer)
 - Supports deployment with Docker Compose (local/single-host) and Kubernetes (scalable clusters)
 
----
-
 ## Development Environment
 
 - Windows 10 / Windows 11 with Docker Desktop (includes Docker Compose and Kubernetes)
 - Minikube for local Kubernetes testing
 - Git for cloning the repository
-
----
 
 ## Prerequisites
 
@@ -31,17 +25,11 @@
 - `kubectl` CLI installed and configured for your Kubernetes cluster
 - Git installed
 
----
-
 ## Getting the Code
 
-git clone https://gitlab.hof-university.de/mariii/cloud_computing_2025.git
-
----
+`git clone https://gitlab.hof-university.de/mariii/cloud_computing_2025.git`
 
 ## HAProxy Configuration
-
----
 
 HAProxy configuration needs to be adjusted based on your deployment environment (Docker Compose or Kubernetes).
 
@@ -49,52 +37,47 @@ HAProxy configuration needs to be adjusted based on your deployment environment 
 
 - **For Kubernetes:** Edit the `haproxy.cfg` file located at `docker-images/haproxy/haproxy.cfg`. Uncomment the line corresponding to the Kubernetes backend server and comment out the Docker Compose backend server lines.
 
-`haproxy.cfg `
-
 backend springboot_back
 balance roundrobin
 
-    # Uncomment this line when using Kubernetes
+    ### Uncomment this line when using Kubernetes
     server springboot springboot.appointment-app.svc.cluster.local:8080 check
 
-    # Uncomment these lines when using Docker Compose
+    ### Uncomment these lines when using Docker Compose
     server springboot1 springboot-1:8080 check
     server springboot2 springboot-2:8080 check
 
 ## 🐳Running with Docker Compose
 
----
+### 1. Make sure HAProxy is configured for Docker Compose (see section HAProxy Configuration).
 
-    ###1.  Make sure HAProxy is configured for Docker Compose (see section HAProxy Configuration).
+### 2. Open a terminal in the project root.
 
-    ###2.  Open a terminal in the project root.
+### 3. Build and start the containers:
 
-    ###3.  Build and start the containers:
+`docker-compose up --build -d`
 
-    `docker-compose up --build -d`
+### 4. Once all services are up, access the app in your browser:\
 
-    ###4.  Once all services are up, access the app in your browser:\
-        <http://localhost/appointments/new>
+    <http://localhost/appointments/new>
 
 ---
 
 ## ☸️Kubernetes (Minikube) Deployment
 
----
-
 ### 1\. Start Minikube
 
-```minikube start --driver=docker```
+`minikube start --driver=docker`
+
 Optionally with more resources:
 
-```minikube start --driver=docker --cpus=4 --memory=4g```
+`minikube start --driver=docker --cpus=4 --memory=4g`
 
 ### 2\. Point Docker to Minikube
 
 ```
 minikube docker-env --shell powershell
 & minikube -p minikube docker-env | Invoke-Expression
-
 ```
 
 ### 3\. Build Images Inside Minikube
@@ -120,6 +103,7 @@ kubectl apply -f k8s-manifests/namespace.yaml
 #### b. Apply all other manifests
 
 ```
+
 kubectl apply -f k8s-manifests/
 
 ```
@@ -127,15 +111,15 @@ kubectl apply -f k8s-manifests/
 ### 5\. Check pods and services
 
 ```
+
 kubectl get pods -n appointment-app
 kubectl get svc -n appointment-app
 
 ```
 
-* * * * *
+---
 
-🌐 Accessing the App (Minikube)
--------------------------------
+## 🌐 Accessing the App (Minikube)
 
 1.  Start the Minikube tunnel:
 
@@ -144,29 +128,27 @@ minikube tunnel
 
 ```
 
-1.  Find your service's external IP:
+2.  Find your service's external IP:
 
 ```
 kubectl get svc -n appointment-app
 
 ```
-1.  Then access the Create Appointment website in your browser at:
+
+3.  Then access the Create Appointment website in your browser at:
 
 ```
-
 http://localhost:8080/appointments/new
 
 ```
 
-* * * * *
+---
 
-🧼 Tear Down
-------------
+## 🧼 Tear Down
 
 ### Docker Compose:
 
 ```
-
 docker compose down
 
 ```
@@ -187,7 +169,7 @@ kubectl delete namespace appointment-app
 ```
 minikube ssh
 sudo ls /tmp/hostpath-provisioner
-sudo rm -rf /tmp/hostpath-provisioner/*
+sudo rm -rf /tmp/hostpath-provisioner/\*
 exit
 
 ```
@@ -195,7 +177,6 @@ exit
 Then you can safely recreate the namespace and re-apply the resources.
 
 ## Web Application Overview
-------------------------
 
 The app offers a simple appointment coordination with three main pages:
 
@@ -213,4 +194,4 @@ The app offers a simple appointment coordination with three main pages:
 
 This minimal setup covers creating, replying, and viewing appointment coordination easily.
 
-````
+
