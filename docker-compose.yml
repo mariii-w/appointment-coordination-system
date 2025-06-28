@@ -1,8 +1,8 @@
 ﻿services:
   springboot-1:
     build:
-      context: ./docker-images/springboot
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: docker-images/springboot/Dockerfile
     image: springboot
     container_name: springboot-container-1
     environment:
@@ -21,8 +21,8 @@
 
   springboot-2:
     build:
-      context: ./docker-images/springboot
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: docker-images/springboot/Dockerfile
     image: springboot
     container_name: springboot-container-2
     environment:
