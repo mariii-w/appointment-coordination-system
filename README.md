@@ -37,12 +37,14 @@ HAProxy configuration needs to be adjusted based on your deployment environment 
 
 - **For Kubernetes:** Edit the `haproxy.cfg` file located at `docker-images/haproxy/haproxy.cfg`. Uncomment the line corresponding to the Kubernetes backend server and comment out the Docker Compose backend server lines.
 
+```
     ### Uncomment this line when using Kubernetes
     server springboot springboot.appointment-app.svc.cluster.local:8080 check
 
     ### Uncomment these lines when using Docker Compose
     server springboot1 springboot-1:8080 check
     server springboot2 springboot-2:8080 check
+```
 
 ## 🐳Running with Docker Compose
 
