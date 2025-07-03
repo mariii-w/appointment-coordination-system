@@ -39,7 +39,7 @@
 
 ### 3. Once all services are up, access the app in your browser:
 
-    <http://localhost/appointments/new>
+    http://localhost/appointments/new
 
 ---
 
@@ -97,18 +97,17 @@ kubectl get svc -n appointment-app
 
 ## 🌐 Accessing the App (Minikube)
 
-1.  Start the Minikube tunnel:
+1. Enable the Ingress addon
+
+```
+minikube addons enable ingress
+
+```
+
+2.  Start the Minikube tunnel (in a new terminal window or tab):
 
 ```
 minikube tunnel
-
-```
-
-2.  Find your service's external IP:
-    Open a **new terminal window** (do not close the one running `minikube tunnel`) and run:
-
-```
-kubectl get svc -n appointment-app
 
 ```
 
@@ -126,16 +125,18 @@ http://localhost/appointments/new
 ### Docker Compose:
 
 ```
-docker compose down
+docker compose down --volumes
 
 ```
+#### 🛑 Important:
+- If you **omit** `--volumes`, the database data will be kept.
+- If you **include** `--volumes`, the database will be wiped clean.
 
 ### Kubernetes: Cleaning Up and Re-deploying
 
 If you want to delete and reset your Kubernetes setup:
 
 ```
-kubectl delete -f k8s-manifests/
 kubectl delete namespace appointment-app
 
 ```
