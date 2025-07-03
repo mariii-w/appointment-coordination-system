@@ -18,4 +18,5 @@ data:
         default_backend springboot_back
     backend springboot_back
         balance roundrobin
-        server springboot springboot:8080 check
+        server springboot1 springboot-1:8080 check
+        server springboot2 springboot-2:8080 check

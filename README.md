@@ -29,34 +29,15 @@
 
 `git clone https://gitlab.hof-university.de/mariii/cloud_computing_2025.git`
 
-## HAProxy Configuration
-
-HAProxy configuration needs to be adjusted based on your deployment environment (Docker Compose or Kubernetes).
-
-- **For Docker Compose:** Edit the `haproxy.cfg` file located at `docker-images/haproxy/haproxy.cfg`. Uncomment the lines corresponding to the Docker Compose backend servers and comment out the Kubernetes backend server line.
-
-- **For Kubernetes:** Edit the `haproxy.cfg` file located at `docker-images/haproxy/haproxy.cfg`. Uncomment the line corresponding to the Kubernetes backend server and comment out the Docker Compose backend server lines.
-
-```
-    ### Uncomment this line when using Kubernetes
-    server springboot springboot.appointment-app.svc.cluster.local:8080 check
-
-    ### Uncomment these lines when using Docker Compose
-    server springboot1 springboot-1:8080 check
-    server springboot2 springboot-2:8080 check
-```
-
 ## 🐳Running with Docker Compose
 
-### 1. Make sure HAProxy is configured for Docker Compose (see section HAProxy Configuration).
+### 1. Open a terminal in the project root.
 
-### 2. Open a terminal in the project root.
-
-### 3. Build and start the containers:
+### 2. Build and start the containers:
 
 `docker-compose up --build -d`
 
-### 4. Once all services are up, access the app in your browser:
+### 3. Once all services are up, access the app in your browser:
 
     <http://localhost/appointments/new>
 
@@ -134,7 +115,7 @@ kubectl get svc -n appointment-app
 3.  Then access the Create Appointment website in your browser at:
 
 ```
-http://localhost:8080/appointments/new
+http://localhost/appointments/new
 
 ```
 

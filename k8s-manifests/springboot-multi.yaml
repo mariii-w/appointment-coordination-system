@@ -1,0 +1,132 @@
+# springboot-1 Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-1
+  namespace: appointment-app
+  labels:
+    app: springboot-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: springboot-1
+  template:
+    metadata:
+      labels:
+        app: springboot-1
+    spec:
+      containers:
+        - name: springboot
+          image: springboot:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:postgresql://postgres:5432/appointmentdb"
+            - name: SPRING_DATASOURCE_USERNAME
+              value: "postgres"
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: "mysecretpassword"
+            - name: SPRING_JPA_HIBERNATE_DDL_AUTO
+              value: "update"
+            - name: SERVER_PORT
+              value: "8080"
+          volumeMounts:
+            - name: springboot-logs
+              mountPath: /app/logs
+      volumes:
+        - name: springboot-logs
+          persistentVolumeClaim:
+            claimName: springboot-logs-pvc
+
+---
+# springboot-1 Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: springboot-1
+  namespace: appointment-app
+spec:
+  selector:
+    app: springboot-1
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
+
+---
+# springboot-2 Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-2
+  namespace: appointment-app
+  labels:
+    app: springboot-2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: springboot-2
+  template:
+    metadata:
+      labels:
+        app: springboot-2
+    spec:
+      containers:
+        - name: springboot
+          image: springboot:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:postgresql://postgres:5432/appointmentdb"
+            - name: SPRING_DATASOURCE_USERNAME
+              value: "postgres"
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: "mysecretpassword"
+            - name: SPRING_JPA_HIBERNATE_DDL_AUTO
+              value: "update"
+            - name: SERVER_PORT
+              value: "8080"
+          volumeMounts:
+            - name: springboot-logs
+              mountPath: /app/logs
+      volumes:
+        - name: springboot-logs
+          persistentVolumeClaim:
+            claimName: springboot-logs-pvc
+
+---
+# springboot-2 Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: springboot-2
+  namespace: appointment-app
+spec:
+  selector:
+    app: springboot-2
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
+
+---
+# Shared PersistentVolumeClaim
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: springboot-logs-pvc
+  namespace: appointment-app
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
