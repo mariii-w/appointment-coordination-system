@@ -5,16 +5,19 @@ metadata:
   name: springboot-1
   namespace: appointment-app
   labels:
-    app: springboot-1
+    app: springboot
+    instance: springboot-1
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: springboot-1
+      app: springboot
+      instance: springboot-1
   template:
     metadata:
       labels:
-        app: springboot-1
+        app: springboot
+        instance: springboot-1
     spec:
       containers:
         - name: springboot
@@ -40,22 +43,6 @@ spec:
         - name: springboot-logs
           persistentVolumeClaim:
             claimName: springboot-logs-pvc
-
----
-# springboot-1 Service
-apiVersion: v1
-kind: Service
-metadata:
-  name: springboot-1
-  namespace: appointment-app
-spec:
-  selector:
-    app: springboot-1
-  ports:
-    - protocol: TCP
-      port: 8080
-      targetPort: 8080
-  type: ClusterIP
 
 ---
 # springboot-2 Deployment
@@ -65,16 +52,19 @@ metadata:
   name: springboot-2
   namespace: appointment-app
   labels:
-    app: springboot-2
+    app: springboot
+    instance: springboot-2
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: springboot-2
+      app: springboot
+      instance: springboot-2
   template:
     metadata:
       labels:
-        app: springboot-2
+        app: springboot
+        instance: springboot-2
     spec:
       containers:
         - name: springboot
@@ -102,23 +92,7 @@ spec:
             claimName: springboot-logs-pvc
 
 ---
-# springboot-2 Service
-apiVersion: v1
-kind: Service
-metadata:
-  name: springboot-2
-  namespace: appointment-app
-spec:
-  selector:
-    app: springboot-2
-  ports:
-    - protocol: TCP
-      port: 8080
-      targetPort: 8080
-  type: ClusterIP
-
----
-# Shared PersistentVolumeClaim
+# PersistentVolumeClaim for springboot logs
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
